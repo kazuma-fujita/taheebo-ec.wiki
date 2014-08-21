@@ -2,8 +2,8 @@
 * wget http://downloads.ec-cube.net/src/eccube-2.13.2.tar.gz
 * tar zvxf eccube-2.13.2.tar.gz
 * cp -Rp eccube-2.13.2/* /var/www/.
- * vagrantはdefualtで/var/www配下が777
- * local環境以外では以下実行
+ - vagrantはdefualtで/var/www配下が777
+ - local環境以外では以下実行
 ````
 # chmod -R 777 /var/www/data/cache/
 # chmod -R 777 /var/www/html/install/temp		
@@ -19,10 +19,10 @@
 ````
 * php系全て入れ直す
 * iusリポジトリ追加
-** cd /usr/local/src
-** wget http://dl.iuscommunity.org/pub/ius/stable/Redhat/6/x86_64/ius-release-1.0-11.ius.el6.noarch.rpm
-** rpm -Uvh ius-release-1.0-11.ius.el6.noarch.rpm
-** 既存モジュール削除
+ - cd /usr/local/src
+ - wget http://dl.iuscommunity.org/pub/ius/stable/Redhat/6/x86_64/ius-release-1.0-11.ius.el6.noarch.rpm
+ - rpm -Uvh ius-release-1.0-11.ius.el6.noarch.rpm
+ - 既存モジュール削除
 ````
 # これを削除
 [root@vagrant-centos65 src]# yum list installed |grep php
