@@ -2,13 +2,6 @@
 * wget http://downloads.ec-cube.net/src/eccube-2.13.2.tar.gz
 * tar zvxf eccube-2.13.2.tar.gz
 * cp -Rp eccube-2.13.2/* /var/www/.
-* nginx ssl.conf書き換え
-* vim /etc/nginx/conf.d/ssl.conf
-````
-* L31     # root /var/www/public;
-* L32     root /var/www/html;
-`````
-* service nginx restart
 ** vagrantはdefualtで/var/www配下が777
 ** local環境以外では以下実行
 ````
@@ -24,4 +17,32 @@
 # chmod 777 /var/www/data/logs	
 # chmod 777 /var/www/data/config
 ````
-* pear install MDB2_Driver_mysql
+* php系全て入れ直す
+* iusリポジトリ追加
+** cd /usr/local/src
+** wget http://dl.iuscommunity.org/pub/ius/stable/Redhat/6/x86_64/ius-release-1.0-11.ius.el6.noarch.rpm
+** rpm -Uvh ius-release-1.0-11.ius.el6.noarch.rpm
+** 既存モジュール削除
+````
+# これを削除
+[root@vagrant-centos65 src]# yum list installed |grep php
+php.x86_64            5.4.28-1.el6.remi @remi
+php-cli.x86_64        5.4.28-1.el6.remi @remi
+php-common.x86_64     5.4.28-1.el6.remi @remi
+php-devel.x86_64      5.4.28-1.el6.remi @remi
+php-fpm.x86_64        5.4.28-1.el6.remi @remi
+php-mbstring.x86_64   5.4.28-1.el6.remi @remi
+php-pdo.x86_64        5.4.28-1.el6.remi @remi
+[root@vagrant-centos65 src]# yum remove php php-cli php-common php-devel php-fpm php-mbstring php-pdo
+# これを入れる
+[root@vagrant-centos65 src]# yum install php54 php54-cli php54-common php54-devel php54-fpm php54-mbstring php54-pdo php54-mysql
+[root@vagrant-centos65 ~]# yum list installed |grep php
+php54.x86_64          5.4.31-1.ius.el6  @ius
+php54-cli.x86_64      5.4.31-1.ius.el6  @ius
+php54-common.x86_64   5.4.31-1.ius.el6  @ius
+php54-devel.x86_64    5.4.31-1.ius.el6  @ius
+php54-fpm.x86_64      5.4.31-1.ius.el6  @ius
+php54-mbstring.x86_64 5.4.31-1.ius.el6  @ius
+php54-mysql.x86_64    5.4.31-1.ius.el6  @ius
+php54-pdo.x86_64      5.4.31-1.ius.el6  @ius
+````
