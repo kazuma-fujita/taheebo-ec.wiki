@@ -32,9 +32,9 @@ php-devel.x86_64      5.4.28-1.el6.remi @remi
 php-fpm.x86_64        5.4.28-1.el6.remi @remi
 php-mbstring.x86_64   5.4.28-1.el6.remi @remi
 php-pdo.x86_64        5.4.28-1.el6.remi @remi
-[root@vagrant-centos65 src]# yum remove php php-cli php-common php-devel php-fpm php-mbstring php-pdo
+[root@vagrant-centos65 src]# yum remove php php-cli php-common php-devel php-fpm php-mbstring php-pdo php-pear
 # これを入れる
-[root@vagrant-centos65 src]# yum install php54 php54-cli php54-common php54-devel php54-fpm php54-mbstring php54-pdo php54-mysql
+[root@vagrant-centos65 src]# yum install php54 php54-cli php54-common php54-devel php54-fpm php54-mbstring php54-pdo php54-mysql php54-pear
 [root@vagrant-centos65 ~]# yum list installed |grep php
 php54.x86_64          5.4.31-1.ius.el6  @ius
 php54-cli.x86_64      5.4.31-1.ius.el6  @ius
