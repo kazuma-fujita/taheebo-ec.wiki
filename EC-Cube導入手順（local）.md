@@ -2,8 +2,8 @@
 * wget http://downloads.ec-cube.net/src/eccube-2.13.2.tar.gz
 * tar zvxf eccube-2.13.2.tar.gz
 * cp -Rp eccube-2.13.2/* /var/www/.
-** vagrantはdefualtで/var/www配下が777
-** local環境以外では以下実行
+ * vagrantはdefualtで/var/www配下が777
+ * local環境以外では以下実行
 ````
 # chmod -R 777 /var/www/data/cache/
 # chmod -R 777 /var/www/html/install/temp		
