@@ -24,3 +24,4 @@
 # chmod 777 /var/www/data/logs	
 # chmod 777 /var/www/data/config
 ````
+# pear install MDB2_Driver_mysql
