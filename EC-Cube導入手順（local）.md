@@ -22,7 +22,6 @@
  - cd /usr/local/src
  - wget http://dl.iuscommunity.org/pub/ius/stable/Redhat/6/x86_64/ius-release-1.0-11.ius.el6.noarch.rpm
  - rpm -Uvh ius-release-1.0-11.ius.el6.noarch.rpm
- - 既存モジュール削除
 ````
 # これを削除
 [root@vagrant-centos65 src]# yum list installed |grep php
