@@ -45,3 +45,5 @@ php54-mbstring.x86_64 5.4.31-1.ius.el6  @ius
 php54-mysql.x86_64    5.4.31-1.ius.el6  @ius
 php54-pdo.x86_64      5.4.31-1.ius.el6  @ius
 ````
+
+* pear install MDB2_Driver_sqlite
