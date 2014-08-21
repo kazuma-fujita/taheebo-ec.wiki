@@ -8,3 +8,5 @@
 * L31     # root /var/www/public;
 * L32     root /var/www/html;
 `````
+* service nginx restart
+* chmod 777 /var/www/data/cache
