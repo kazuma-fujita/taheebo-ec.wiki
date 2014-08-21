@@ -4,7 +4,7 @@
 * cp -Rp eccube-2.13.2/* /var/www/.
 * nginx ssl.conf書き換え
 * vim /etc/nginx/conf.d/ssl.conf
-<pre>
+````
 * L31     # root /var/www/public;
 * L32     root /var/www/html;
-</pre>
+`````
