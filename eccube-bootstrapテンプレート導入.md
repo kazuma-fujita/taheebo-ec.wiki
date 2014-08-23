@@ -26,3 +26,5 @@
 mysql> INSERT INTO dtb_templates VALUES ("bootstrap", 10, "bootstrap", now(), now());
 Query OK, 1 row affected (0.01 sec)
 ```
+* 管理画面操作
+ - デザイン管理→PC→テンプレート設定→bootstrap選択→この内容で登録する
