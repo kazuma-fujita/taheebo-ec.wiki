@@ -3,3 +3,4 @@
 * rootにモジュール転送しておく
 *  tar -vxf /root/plugin/bootcube_bloc.tar.gz
 * cp /root/plugin/bloc/class/* /var/www/eccube/data/class/pages/frontparts/bloc/.
+* cp /root/plugin/bloc/class/* /var/www/eccube/data/class/pages/frontparts/bloc/.
