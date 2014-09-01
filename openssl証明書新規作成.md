@@ -34,8 +34,8 @@ If you enter '.', the field will be left blank.
 -----
 Country Name (2 letter code) [XX]:JP
 State or Province Name (full name) []:Tokyo
-Locality Name (eg, city) [Default City]:Shibuyaku
-Organization Name (eg, company) [Default Company Ltd]:taheebo.Co.,Ltd
+Locality Name (eg, city) [Default City]:Sendai
+Organization Name (eg, company) [Default Company Ltd]:taheebo-e.Co.,ltd
 Organizational Unit Name (eg, section) []:.
 Common Name (eg, your name or your server's hostname) []:taheebo-e.net
 Email Address []:
