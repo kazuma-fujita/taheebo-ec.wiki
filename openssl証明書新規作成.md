@@ -3,6 +3,7 @@
  - https://jp.globalsign.com/support/csr/04.html
 
 * cd /etc/httpd/conf/
+* mkdir ssl.csr
 * mkdir ssl.key
 * openssl genrsa -des3 -out ./ssl.key/ssl.geotrust_20140901.key 2048
  - CSRを生成します。パスフレーズ入力後、各項目を半角英数字で入力します。コマンドは1行です。
@@ -49,4 +50,3 @@ An optional company name []:
 140256037824328:error:02001002:system library:fopen:No such file or directory:bss_file.c:398:fopen('./ssl.csr/ssl.geotrust_20140901.csr','w')
 140256037824328:error:20074002:BIO routines:FILE_CTRL:system lib:bss_file.c:400:
 ```
-
