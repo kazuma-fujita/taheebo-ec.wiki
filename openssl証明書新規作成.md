@@ -25,8 +25,6 @@ Verifying - Enter pass phrase for ./ssl.key/ssl.geotrust_20140901.key:[taheeboec
 ```
 [root]# openssl req -new -key ./ssl.key/ssl.geotrust_20140901.key -out ./ssl.csr/ssl.geotrust_20140901.csr
 Enter pass phrase for ./ssl.key/ssl.geotrust_20140901.key:
-140256037824328:error:28069065:lib(40):UI_set_result:result too small:ui_lib.c:869:You must type in 4 to 8191 characters
-Enter pass phrase for ./ssl.key/ssl.geotrust_20140901.key:
 You are about to be asked to enter information that will be incorporated
 into your certificate request.
 What you are about to enter is what is called a Distinguished Name or a DN.
@@ -39,14 +37,11 @@ State or Province Name (full name) []:Tokyo
 Locality Name (eg, city) [Default City]:shibuyaku
 Organization Name (eg, company) [Default Company Ltd]:taheebo-e inc.
 Organizational Unit Name (eg, section) []:-
-Common Name (eg, your name or your server's hostname) []:taheebo-e.net
+Common Name (eg, your name or your server's hostname) []:taheeboec
 Email Address []:
 
 Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 An optional company name []:
-./ssl.csr/ssl.geotrust_20140901.csr: No such file or directory
-140256037824328:error:02001002:system library:fopen:No such file or directory:bss_file.c:398:fopen('./ssl.csr/ssl.geotrust_20140901.csr','w')
-140256037824328:error:20074002:BIO routines:FILE_CTRL:system lib:bss_file.c:400:
 ```
