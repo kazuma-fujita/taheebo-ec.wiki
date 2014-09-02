@@ -48,7 +48,7 @@ An optional company name []:
 ```
 * ssl.geotrust_20140901.csrファイルをGioTrustに登録
 * 中間証明CAファイルが送られてくる
-* vim /etc/httpd/conf/ssl.crt/ssl.geotrust_20140901.cer
+* vim /etc/httpd/conf/ssl.crt/ssl.geotrust_20140901.ca-bundle
 ```
 -----BEGIN CERTIFICATE-----
 MIID+jCCAuKgAwIBAgIDAjbSMA0GCSqGSIb3DQEBBQUAMEIxCzAJBgNVBAYTAlVT
@@ -75,6 +75,53 @@ vTezMGnGkqX2Gdgd+DYSuUuVlZzQzmwwpxb79k1ktl8qFJymyFWOIPllByTMOAVM
 IIi0tWeUz12OYjf+xLQ=
 -----END CERTIFICATE-----
 ```
-* 
+* vim /etc/httpd/conf/ssl.crt/ssl.geotrust_20140901.crt
+```
+-----BEGIN CERTIFICATE-----
+MIIFSDCCBDCgAwIBAgIDCfuAMA0GCSqGSIb3DQEBBQUAMGExCzAJBgNVBAYTAlVT
+MRYwFAYDVQQKEw1HZW9UcnVzdCBJbmMuMR0wGwYDVQQLExREb21haW4gVmFsaWRh
+dGVkIFNTTDEbMBkGA1UEAxMSR2VvVHJ1c3QgRFYgU1NMIENBMB4XDTE0MDgzMTE1
+Mzk0OVoXDTE1MDkwMzA2MTUwMVowgcQxKTAnBgNVBAUTIHA0T3ZCalFSSFJsdGRp
+Znk2YVo3RUlqbVBXSy16dFFxMRMwEQYDVQQLEwpHVDU5MDQ5MTA1MTEwLwYDVQQL
+EyhTZWUgd3d3Lmdlb3RydXN0LmNvbS9yZXNvdXJjZXMvY3BzIChjKTE0MTcwNQYD
+VQQLEy5Eb21haW4gQ29udHJvbCBWYWxpZGF0ZWQgLSBRdWlja1NTTChSKSBQcmVt
+aXVtMRYwFAYDVQQDEw10YWhlZWJvLWUubmV0MIIBIjANBgkqhkiG9w0BAQEFAAOC
+AQ8AMIIBCgKCAQEAujyksTO1dGavXPGspKXMC9c805lWq2x9/yJvVJDxqnGaWW2k
+2UPoxVSYjnN2fvq6ZAXMUgXNkcAWODno5OQxRTyLDNV0ujrR2IP4VW8NlGVzlKKI
+HYjrQNd81csC86v5nER0pvurGBEuAnRoJ4vEAChaK8Uk2WeterFdIA0qAECj7HzD
+V6GBigJ6Ua1HeDBqAhiAUp6yP89q8pLri3oWPut8pkLRv00SwaGUoXXTe9HALFqa
+SfZ2y2pIVBteS47k/j9tzbokX8CWrGYZWL7TtY0x1Zu4ChRf2Ug2jvsa7PKsjavy
+ydsfLbDHZFL9M05tDNFhPJHlo7aWp4pJKlCF2wIDAQABo4IBozCCAZ8wHwYDVR0j
+BBgwFoAUjPTZkwpHvACgSs5LdW6gtrCyfvwwDgYDVR0PAQH/BAQDAgWgMB0GA1Ud
+JQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAYBgNVHREEETAPgg10YWhlZWJvLWUu
+bmV0MEEGA1UdHwQ6MDgwNqA0oDKGMGh0dHA6Ly9ndHNzbGR2LWNybC5nZW90cnVz
+dC5jb20vY3Jscy9ndHNzbGR2LmNybDAdBgNVHQ4EFgQU/f9cj4MXr29pjUS5TxU5
+Zk6gBuQwDAYDVR0TAQH/BAIwADB1BggrBgEFBQcBAQRpMGcwLAYIKwYBBQUHMAGG
+IGh0dHA6Ly9ndHNzbGR2LW9jc3AuZ2VvdHJ1c3QuY29tMDcGCCsGAQUFBzAChito
+dHRwOi8vZ3Rzc2xkdi1haWEuZ2VvdHJ1c3QuY29tL2d0c3NsZHYuY3J0MEwGA1Ud
+IARFMEMwQQYKYIZIAYb4RQEHNjAzMDEGCCsGAQUFBwIBFiVodHRwOi8vd3d3Lmdl
+b3RydXN0LmNvbS9yZXNvdXJjZXMvY3BzMA0GCSqGSIb3DQEBBQUAA4IBAQByOtLq
+N0T3e5ezIABDoCswdMDdmDd7F+oM7n8N1mF14axnKh7g5z6jFhOHAQZwAkqy1ktF
+W757MvglaRvAr3UalDW8besVmziI6Em5Npbc611AsRefjz0hXxLrhRdiU8Cfh7VP
+Xiii0OXrXcH5HdL/IeKrtstwCiWJfxfWkgdY8tmWIsWo8C3tk9sES+0XsQeX56DM
+JeNFUYNjDe3214bnbKmG9a6+ivG/YkVv6KhIFxbWncJWsFeJLlnCGCGC/5E5ukqe
+9Po738lZJTwa3lGwF+TSAYvbPIWArTfOdfbwHSozMMAV7nh0Pvk+4az895IO1+5j
+dAunNTsJCUIwPy7c
+-----END CERTIFICATE-----
+```
+* vim /etc/httpd/conf.d/ssl.conf
+ - SSLCertificateFile /etc/httpd/conf/ssl.crt/ssl.geotrust_20140901.crt
+ - SSLCertificateKeyFile /etc/httpd/conf/ssl.key/ssl.geotrust_20140901.key
+ - SSLCertificateChainFile /etc/httpd/conf/ssl.crt/ssl.geotrust_20140901.ca-bundle
+* service httpd restart
+```
+[root]# service httpd restart                                                       [/etc/httpd/conf]
+httpd を起動中: Apache/2.2.15 mod_ssl/2.2.15 (Pass Phrase Dialog)
+Some of your private key files are encrypted for security reasons.
+In order to read them you have to provide the pass phrases.
 
+Server localhost:443 (RSA)
+Enter pass phrase:[taheeboec]
 
+OK: Pass Phrase Dialog successful.
+```
