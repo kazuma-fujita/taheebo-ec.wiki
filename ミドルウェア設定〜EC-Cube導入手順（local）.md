@@ -36,15 +36,18 @@ php-pdo.x86_64        5.4.28-1.el6.remi @remi
 # これを入れる
 [root@vagrant-centos65 src]# yum install php54 php54-cli php54-common php54-devel php54-fpm php54-mbstring php54-pdo php54-mysql php54-pear php54-gd
 [root@vagrant-centos65 ~]# yum list installed |grep php
-php54.x86_64          5.4.31-1.ius.el6  @ius
-php54-cli.x86_64      5.4.31-1.ius.el6  @ius
-php54-common.x86_64   5.4.31-1.ius.el6  @ius
-php54-devel.x86_64    5.4.31-1.ius.el6  @ius
-php54-fpm.x86_64      5.4.31-1.ius.el6  @ius
-php54-mbstring.x86_64 5.4.31-1.ius.el6  @ius
-php54-mysql.x86_64    5.4.31-1.ius.el6  @ius
-php54-pdo.x86_64      5.4.31-1.ius.el6  @ius
+php54.x86_64          5.4.32-1.ius.el6  @ius
+php54-cli.x86_64      5.4.32-1.ius.el6  @ius
+php54-common.x86_64   5.4.32-1.ius.el6  @ius
+php54-devel.x86_64    5.4.32-1.ius.el6  @ius
+php54-fpm.x86_64      5.4.32-1.ius.el6  @ius
+php54-gd.x86_64       5.4.32-1.ius.el6  @ius
+php54-mbstring.x86_64 5.4.32-1.ius.el6  @ius
+php54-mysql.x86_64    5.4.32-1.ius.el6  @ius
+php54-pdo.x86_64      5.4.32-1.ius.el6  @ius
+php54-pear.noarch     1:1.9.4-2.ius.el6 @ius
 ````
 
 * pear install MDB2
 * pear install MDB2_Driver_mysql
+
