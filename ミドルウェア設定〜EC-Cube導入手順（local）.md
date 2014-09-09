@@ -62,3 +62,11 @@ php54-pear.noarch     1:1.9.4-2.ius.el6 @ius
  - DB名※ taheebo_db	 
  - DBユーザ taheebo_user
  - DBパスワード 1qaz2wsx
+```
+サイトURL：http://192.168.218.200/
+店名：いいねっと
+EC-CUBEバージョン：2.13.1
+PHP情報：5.4.32
+DB情報：MySQL 5.6.17
+OS情報：Linux vagrant-centos65.vagrantup.com 2.6.32-431.el6.x86_64 #1 SMP Fri Nov 22 03:15:09 UTC 2013 x86_64 Apache/2.2.15 (CentOS)
+```
