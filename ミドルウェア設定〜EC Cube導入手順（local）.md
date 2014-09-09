@@ -51,3 +51,14 @@ php54-pear.noarch     1:1.9.4-2.ius.el6 @ius
 * pear install MDB2
 * pear install MDB2_Driver_mysql
 
+* 管理画面インストール
+ - 店名※ いいねっと
+ - メールアドレス※ nqh25110@gmail.com
+ - ログインID※ taheebo 
+ - パスワード※ taheeboec
+ - DBの種類 mysql
+ - DBサーバー localhost	 
+ - ポート
+ - DB名※ taheebo_db	 
+ - DBユーザ taheebo_user
+ - DBパスワード 1qaz2wsx
