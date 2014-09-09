@@ -1,7 +1,7 @@
 * cd /usr/local/src/
-* wget http://downloads.ec-cube.net/src/eccube-2.13.2.tar.gz
-* tar zvxf eccube-2.13.2.tar.gz
-* cp -Rp eccube-2.13.2/* /var/www/.
+* wget http://downloads.ec-cube.net/src/eccube-2.13.1.tar.gz
+* tar zvxf eccube-2.13.1.tar.gz
+* cp -Rp eccube-2.13.1/* /var/www/.
  - vagrantはdefualtで/var/www配下が777
  - local環境以外では以下実行
 ````
