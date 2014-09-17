@@ -21,7 +21,7 @@ Branch master set up to track remote branch master from origin.
  - git commit -m "all file commt."
  - git push -u origin master
 ```
-Password:
+Password:[jonny4649]
 Counting objects: 3149, done.
 Compressing objects: 100% (3067/3067), done.
 Writing objects: 100% (3148/3148), 15.88 MiB | 2.94 MiB/s, done.
