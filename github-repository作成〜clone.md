@@ -32,4 +32,14 @@ Branch master set up to track remote branch master from origin.
 ```
 
 * localへclone
- - 
+ - cd /Users/kaihatsu/Dropbox/vagrant/taheebo_ec
+ - git clone https://kazuma-fujita@github.com/kazuma-fujita/taheebo-ec.git www
+```
+Cloning into 'www'...
+remote: Counting objects: 3151, done.
+remote: Compressing objects: 100% (3067/3067), done.
+remote: Total 3151 (delta 1447), reused 0 (delta 0)
+Receiving objects: 100% (3151/3151), 15.88 MiB | 340.00 KiB/s, done.
+Resolving deltas: 100% (1447/1447), done.
+Checking connectivity... done.
+```
