@@ -34,7 +34,7 @@ php-mbstring.x86_64   5.4.28-1.el6.remi @remi
 php-pdo.x86_64        5.4.28-1.el6.remi @remi
 [root@vagrant-centos65 src]# yum remove php php-cli php-common php-devel php-fpm php-mbstring php-pdo php-pear
 # これを入れる
-[root@vagrant-centos65 src]# yum install php54 php54-cli php54-common php54-devel php54-fpm php54-mbstring php54-pdo php54-mysql php54-pear php54-gd
+[root@vagrant-centos65 src]# yum install php54 php54-cli php54-common php54-devel php54-fpm php54-mbstring php54-pdo php54-mysql php54-pear php54-gd php54-xml
 [root@vagrant-centos65 ~]# yum list installed |grep php
 php54.x86_64          5.4.32-1.ius.el6  @ius
 php54-cli.x86_64      5.4.32-1.ius.el6  @ius
@@ -51,6 +51,9 @@ php54-pear.noarch     1:1.9.4-2.ius.el6 @ius
 * pear install MDB2
 * pear install MDB2_Driver_mysql
 
+* SSH Portの変更
+ - vi /etc/ssh/sshd_config
+ 
 * 管理画面インストール
  - 店名※ いいねっと
  - メールアドレス※ nqh25110@gmail.com
