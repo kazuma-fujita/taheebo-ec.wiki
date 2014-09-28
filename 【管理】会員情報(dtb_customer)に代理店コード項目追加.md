@@ -1,5 +1,3 @@
-* 代理店コードカラム追加
- - ALTER TABLE dtb_customer ADD agency_code text;
 * vim /var/www/data/Smarty/templates/bootcube/frontparts/form_personal_input.tpl
 ```
     <tr>
