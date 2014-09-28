@@ -1,3 +1,7 @@
+* 商品情報(dtb_products)に代理店商品区分追加
+```
+ALTER TABLE dtb_products ADD agency_product_category_id smallint(6);
+```
 * 発送情報(dtb_order)に代理店コード追加
 ```
 ALTER TABLE dtb_order ADD agency_code text;
