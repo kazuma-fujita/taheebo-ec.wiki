@@ -1,6 +1,3 @@
-* dtb_productsに代理店各種項目追加
- - ALTER TABLE dtb_products ADD agency_product_category_id smallint(6);
-
 * vim /var/www/data/class/pages/admin/products/LC_Page_Admin_Products_Product.php
 ```
         $this->arrAgencyCategory = $masterData->getMasterData('mtb_agency_product_category');
