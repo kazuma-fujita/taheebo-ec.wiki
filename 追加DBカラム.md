@@ -6,6 +6,10 @@ ALTER TABLE dtb_products ADD agency_product_category_id smallint(6);
 ```
 ALTER TABLE dtb_order ADD agency_code text;
 ```
+* 一時的発送情報(dtb_order_temp)に代理店コード追加
+```
+ALTER TABLE dtb_order_temp ADD agency_code text;
+```
 * 会員情報(dtb_customer)に代理店コード追加
 ```
 ALTER TABLE dtb_customer ADD agency_code text;
