@@ -1,0 +1,29 @@
+* 発送情報(dtb_order)に代理店コード追加
+```
+ALTER TABLE dtb_order ADD agency_code text;
+```
+* 会員情報(dtb_customer)に代理店コード追加
+```
+ALTER TABLE dtb_customer ADD agency_code text;
+```
+* mtb_agency_product_categoryマスターデータ作成
+```
+CREATE TABLE mtb_agency_product_category (id smallint(6) not null primary key DEFAULT 0,name text,rank smallint(6) not null DEFAULT 0);
+```
+* dtb_memberに代理店各種項目追加
+```
+ALTER TABLE dtb_member ADD agency_name text;
+ALTER TABLE dtb_member ADD agency_name_kana text;
+ALTER TABLE dtb_member ADD zip01 text;
+ALTER TABLE dtb_member ADD zip02 text;
+ALTER TABLE dtb_member ADD zipcode text;
+ALTER TABLE dtb_member ADD pref smallint(6);
+ALTER TABLE dtb_member ADD addr01 text;
+ALTER TABLE dtb_member ADD addr02 text;
+ALTER TABLE dtb_member ADD email text;
+ALTER TABLE dtb_member ADD tel01 text;
+ALTER TABLE dtb_member ADD tel02 text;
+ALTER TABLE dtb_member ADD tel03 text;
+ALTER TABLE dtb_member ADD agency_product_category_id smallint(6);
+ALTER TABLE dtb_member ADD agency_code text;
+```
