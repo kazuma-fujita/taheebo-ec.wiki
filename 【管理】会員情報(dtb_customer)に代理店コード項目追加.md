@@ -111,5 +111,5 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
 ```
 * /var/www/data/class/helper/SC_Helper_Customer.php sfSetSearchParamに以下追加
 ```
-  $objFormParam->addParam('代理店コード', 'search_agency_code', 4, 'n', array('NUM_CHECK','MAX_LENGTH_CHECK'));
+  $objFormParam->addParam('代理店コード', 'search_agency_code', 5, 'n', array('NUM_CHECK','MAX_LENGTH_CHECK'));
 ```
