@@ -19,7 +19,7 @@
 ```
 *  vim /var/www/data/class/helper/SC_Helper_Customer.php L612
 ```
-$objFormParam->addParam('登録コード', $prefix . 'agency_code', 8, 'n', array('EXIST_CHECK', 'SPTAB_CHECK' ,'NUM_CHECK', 'NUM_COUNT_CHECK'));
+$objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', array('EXIST_CHECK', 'SPTAB_CHECK' ,'NUM_CHECK', 'NUM_COUNT_CHECK'));
 ------------------------------------------------------------------
         //if ($objCustomer->isLoginSuccess(true)
         if ( !SC_Helper_Customer_Ex::sfCustomerAgencyCodeDuplicationCheck( $objFormParam->getValue('agency_code')) ) {
