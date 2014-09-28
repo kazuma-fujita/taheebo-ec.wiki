@@ -63,7 +63,12 @@
         $sqlVal['agency_code'] = $arrMemberData['agency_code'];
         $sqlVal['agency_product_category_id'] = $arrMemberData['agency_product_category_id'];
         // TODO 一回selectしてユニークの値にしたい
-        $sqlVal['agency_code'] = sprintf("%04d", mt_rand(0,99999999));
+        $ransu = '';
+        for($i = 0; $i < 5; $i++){
+            $num = mt_rand(0,9);
+            $ransu .= $num;
+        }
+        $sqlVal['agency_code'] = $ransu;
 
 ```
 vim /var/www/data/Smarty/templates/admin/system/index.tpl
