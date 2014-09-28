@@ -1,4 +1,17 @@
-* システム設定＞マスターデータ管理 > mtb_authority
+* vim /var/www/data/class/helper/SC_Helper_Purchase.php
+```
+    public function saveOrderTemp($uniqId, $params, &$objCustomer = NULL)
+    {
+             :
+             :
+        ///////// add
+        $agency_code = $_SESSION['customer']['agency_code'];
+        if ( !empty($agency_code) ) {
+            $sqlval['agency_code'] = $agency_code;
+        }
+```
+
+* システム設定＞マスターデータ管理 > mtb_authority
  - 以下記述
 ```
 ID 0 :システム管理者
