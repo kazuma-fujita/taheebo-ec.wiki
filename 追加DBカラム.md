@@ -10,6 +10,11 @@ ALTER TABLE dtb_order ADD agency_code text;
 ```
 ALTER TABLE dtb_customer ADD agency_code text;
 ```
+* レビュー情報(dtb_review)に代理店コード追加
+```
+ALTER TABLE dtb_review ADD agency_code text;
+```
+
 * mtb_agency_product_categoryマスターデータ作成
 ```
 CREATE TABLE mtb_agency_product_category (id smallint(6) not null primary key DEFAULT 0,name text,rank smallint(6) not null DEFAULT 0);
