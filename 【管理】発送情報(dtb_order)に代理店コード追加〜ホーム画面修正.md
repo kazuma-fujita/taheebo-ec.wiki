@@ -255,12 +255,52 @@ $smarty.session.authority == 0(管理者)画面出し分け
 ```
 * vim /var/www/data/./class/db/dbfactory/SC_DB_DBFactory_MYSQL.php
 ```
+    public function andStatusParam()
+    {
+         return   " AND status <> " . ORDER_CANCEL
+                . " AND status <> " . ORDER_NEW
+                . " AND status <> " . ORDER_PENDING
+                . " AND status <> " . ORDER_PAY_WAIT;
+    }
+
+    /**
+     * 昨日の売上高・売上件数を算出する SQL を返す.
+     *
+     * @param  string $method SUM または COUNT
+     * @return string 昨日の売上高・売上件数を算出する SQL
+     */
+    public function getOrderYesterdaySql($method)
+    {
+        return 'SELECT ' . $method . '(total) FROM dtb_order '
+               . 'WHERE del_flg = 0 '
+               . 'AND cast(create_date as date) = DATE_ADD(current_date, interval -1 day) '
+               //. 'AND status <> ' . ORDER_CANCEL;
+               .$this->andStatusParam();
+    }
+
     public function getOrderYesterdayPointSql()
     {
         return 'SELECT SUM(use_point) FROM dtb_order '
                . 'WHERE del_flg = 0 '
                . 'AND cast(create_date as date) = DATE_ADD(current_date, interval -1 day) '
-               . 'AND status <> ' . ORDER_CANCEL;
+               //. 'AND status <> ' . ORDER_CANCEL;
+               .$this->andStatusParam();
+    }
+
+    /**
+     * 当月の売上高・売上件数を算出する SQL を返す.
+     *
+     * @param  string $method SUM または COUNT
+     * @return string 当月の売上高・売上件数を算出する SQL
+     */
+    public function getOrderMonthSql($method)
+    {
+        return 'SELECT '.$method.'(total) FROM dtb_order '
+               . 'WHERE del_flg = 0 '
+               . "AND date_format(create_date, '%Y/%m') = ? "
+               . "AND date_format(create_date, '%Y/%m/%d') <> date_format(CURRENT_TIMESTAMP, '%Y/%m/%d') "
+               //. 'AND status <> ' . ORDER_CANCEL;
+               .$this->andStatusParam();
     }
 
     public function getOrderMonthPointSql()
@@ -269,6 +309,7 @@ $smarty.session.authority == 0(管理者)画面出し分け
                . 'WHERE del_flg = 0 '
                . "AND date_format(create_date, '%Y/%m') = ? "
                . "AND date_format(create_date, '%Y/%m/%d') <> date_format(CURRENT_TIMESTAMP, '%Y/%m/%d') "
-               . 'AND status <> ' . ORDER_CANCEL;
+               //. 'AND status <> ' . ORDER_CANCEL;
+               .$this->andStatusParam();
     }
 ```
