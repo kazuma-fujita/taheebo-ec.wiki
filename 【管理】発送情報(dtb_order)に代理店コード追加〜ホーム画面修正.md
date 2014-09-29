@@ -85,6 +85,109 @@ $smarty.session.authority == 0(管理者)画面出し分け
         // 今月の使用pt
         $this->order_month_point = $this->lfGetOrderMonthPoint();
 ------------------------------------------
+    /**
+     * 代理店用SQL発行
+     *
+     * @return integer sql文
+     */
+    public function createByAgencySql()
+    {
+        $authority = $_SESSION['authority'];
+        $sql = null;
+        if ( $authority == 1 ) {
+            $sql = ' AND agency_code IN(SELECT agency_code FROM dtb_member WHERE member_id = ? ) ';
+        }
+        return $sql;
+    }
+------------------------------------------
+    /**
+     * 現在の会員数の取得
+     *
+     * @return integer 会員数
+     */
+    public function lfGetCustomerCnt()
+    {
+        $objQuery =& SC_Query_Ex::getSingletonInstance();
+        $col = 'COUNT(customer_id)';
+        $table = 'dtb_customer';
+        $where = 'del_flg = 0 AND status = 2';
+
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $where .= $agency_sql;
+            return $objQuery->get($col, $table, $where, array($_SESSION['member_id']) );
+        }
+        else {
+            return $objQuery->get($col, $table, $where);
+        }
+    }
+------------------------------------------
+    /**
+     * 昨日の売上データの取得
+     *
+     * @param  string  $method 取得タイプ 件数:'COUNT' or 金額:'SUM'
+     * @return integer 結果数値
+     */
+    public function lfGetOrderYesterday($method)
+    {
+        $objQuery =& SC_Query_Ex::getSingletonInstance();
+
+        // TODO: DBFactory使わないでも共通化できそうな気もしますが
+        $dbFactory = SC_DB_DBFactory_Ex::getInstance();
+        $sql = $dbFactory->getOrderYesterdaySql($method);
+
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $sql .= $agency_sql;
+            return $objQuery->getOne( $sql, array($_SESSION['member_id']) );
+        }
+        else {
+            return $objQuery->getOne($sql);
+        }
+    }
+------------------------------------------
+    public function lfGetOrderYesterdayPoint()
+    {
+        $objQuery =& SC_Query_Ex::getSingletonInstance();
+        $dbFactory = SC_DB_DBFactory_Ex::getInstance();
+        $sql = $dbFactory->getOrderYesterdayPointSql();
+
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $sql .= $agency_sql;
+            return $objQuery->getOne( $sql, array($_SESSION['member_id']) );
+        }
+        else {
+            return $objQuery->getOne($sql);
+        }
+    }
+------------------------------------------
+    /**
+     * 今月の売上データの取得
+     *
+     * @param  string  $method 取得タイプ 件数:'COUNT' or 金額:'SUM'
+     * @return integer 結果数値
+     */
+    public function lfGetOrderMonth($method)
+    {
+        $objQuery =& SC_Query_Ex::getSingletonInstance();
+        $month = date('Y/m', mktime());
+
+        // TODO: DBFactory使わないでも共通化できそうな気もしますが
+        $dbFactory = SC_DB_DBFactory_Ex::getInstance();
+        $sql = $dbFactory->getOrderMonthSql($method);
+
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $sql .= $agency_sql;
+            return $objQuery->getOne($sql, array($month, $_SESSION['member_id']));
+        }
+        else {
+            return $objQuery->getOne($sql, array($month));
+        }
+        //return $objQuery->getOne($sql, array($month));
+    }
+------------------------------------------
     public function lfGetOrderMonthPoint()
     {
         $objQuery =& SC_Query_Ex::getSingletonInstance();
@@ -94,16 +197,60 @@ $smarty.session.authority == 0(管理者)画面出し分け
         $dbFactory = SC_DB_DBFactory_Ex::getInstance();
         $sql = $dbFactory->getOrderMonthPointSql();
 
-        return $objQuery->getOne($sql, array($month));
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $sql .= $agency_sql;
+            return $objQuery->getOne($sql, array($month, $_SESSION['member_id']));
+        }
+        else {
+            return $objQuery->getOne($sql, array($month));
+        }
     }
 ------------------------------------------
-    public function lfGetOrderYesterdayPoint()
+    /**
+     * 会員の保持ポイント合計の取得
+     *
+     * @return integer 会員の保持ポイント合計
+     */
+    public function lfGetTotalCustomerPoint()
     {
         $objQuery =& SC_Query_Ex::getSingletonInstance();
-        $dbFactory = SC_DB_DBFactory_Ex::getInstance();
-        $sql = $dbFactory->getOrderYesterdayPointSql();
 
-        return $objQuery->getOne($sql);
+        $col = 'SUM(point)';
+        $where = 'del_flg = 0';
+        $from = 'dtb_customer';
+
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $where .= $agency_sql;
+            return $objQuery->get($col, $from, $where, array($_SESSION['member_id']) );
+        }
+        else {
+            return $objQuery->get($col, $from, $where);
+        }
+    }
+------------------------------------------
+    /**
+     * 昨日のレビュー書き込み数の取得
+     *
+     * @return integer 昨日のレビュー書き込み数
+     */
+    public function lfGetReviewYesterday()
+    {
+        $objQuery =& SC_Query_Ex::getSingletonInstance();
+
+        // TODO: DBFactory使わないでも共通化できそうな気もしますが
+        $dbFactory = SC_DB_DBFactory_Ex::getInstance();
+        $sql = $dbFactory->getReviewYesterdaySql();
+
+        $agency_sql = $this->createByAgencySql();
+        if ( !empty($agency_sql) ) {
+            $sql .= $agency_sql;
+            return $objQuery->getOne($sql, array($_SESSION['member_id']));
+        }
+        else {
+            return $objQuery->getOne($sql);
+        }
     }
 ```
 * vim /var/www/data/./class/db/dbfactory/SC_DB_DBFactory_MYSQL.php
