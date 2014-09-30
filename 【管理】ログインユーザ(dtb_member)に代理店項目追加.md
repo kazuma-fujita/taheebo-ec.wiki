@@ -71,6 +71,10 @@
         $sqlVal['agency_code'] = $ransu;
 
 ```
+vim /var/www/data/class/pages/admin/system/LC_Page_Admin_System.php
+```
+$this->arrAgencyCategory = $masterData->getMasterData('mtb_agency_product_category');
+```
 vim /var/www/data/Smarty/templates/admin/system/index.tpl
 ```
             <tr>
