@@ -5,17 +5,35 @@
         $objFormParam->addParam('区分', 'agency_product_category_id', INT_LEN, 'n', array('EXIST_CHECK', 'NUM_CHECK', 'MAX_LENGTH_CHECK'));
 ----------------------------------------
 $sqlval['agency_product_category_id'] = $arrList['agency_product_category_id'];
+▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎
+ $sqlVal['agency_product_category_id'] = implode(",", $arrList['agency_product_category_id']);
+----------------------------------------
+            case 'edit':
+                // パラメーター初期化, 取得
+                $this->lfInitFormParam($objFormParam, $_POST);
+                $arrForm = $objFormParam->getHashArray();
+                // L140 add
+               $ids = explode(',', $arrForm['agency_product_category_id']);
+                $arrForm['agency_product_category_ids'] = $ids;
+                $agency_product_category = '';
+                foreach ( $ids as $id ) {
+                    $agency_product_category .= $this->arrAgencyCategory[$id] . ' ';
+                }
+                $array['agency_product_category'] = $agency_product_category;
+                $arrForm[$key] = $array;
 ```
-* vim /var/www/data/class/Smarty/templates/admin/products/product.tpl
+* vim /var/www/data/Smarty/templates/admin/products/product.tpl
 ```
         <tr>
             <th>区分<span class="attention"> *</span></th>
             <td>
                 <!--{html_radios name="agency_product_category_id" options=$arrAgencyCategory selected=$arrForm.agency_product_category_id separator='&nbsp;&nbsp;'}-->
+▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎
+<!--{html_checkboxes name="agency_product_category_id" options=$arrAgencyCategory selected=$arrForm.agency_product_category_ids separator='&nbsp;&nbsp;'}-->
             </td>
         </tr>
 ```
-* Smarty/templates/admin/products/confirm.tpl
+* vim /var/www/data/Smarty/templates/admin/products/confirm.tpl
 ```
             <tr>
                 <th>区分</th>
