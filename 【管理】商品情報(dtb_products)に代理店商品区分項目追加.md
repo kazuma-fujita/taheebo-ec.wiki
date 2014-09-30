@@ -39,6 +39,8 @@ $sqlval['agency_product_category_id'] = $arrList['agency_product_category_id'];
                 <th>区分</th>
                 <td>
                     <!--{$arrAgencyCategory[$arrForm.agency_product_category_id]}-->
+▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎▶︎
+                    <!--{$arrAgencyCategory[$arrForm.agency_product_category]}-->
                 </td>
             </tr>
 ```
