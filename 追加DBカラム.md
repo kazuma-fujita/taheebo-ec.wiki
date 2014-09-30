@@ -40,3 +40,10 @@ ALTER TABLE dtb_member ADD tel03 text;
 ALTER TABLE dtb_member ADD agency_product_category_id smallint(6);
 ALTER TABLE dtb_member ADD agency_code text;
 ```
+
+```
+alter table テーブル名 modify カラム名　データ型;
+
+ALTER TABLE dtb_member modify agency_product_category_id text;
+ALTER TABLE dtb_products modify agency_product_category_id text;
+```
