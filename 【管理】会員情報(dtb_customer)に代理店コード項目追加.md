@@ -1,5 +1,7 @@
 * vim /var/www/data/Smarty/templates/bootcube/frontparts/form_personal_input.tpl
 ```
+■登録コード追加
+
     <tr>
         <th>登録コード</th>
         <td>
@@ -14,6 +16,106 @@
             </div>
         </td>
     </tr>
+---------------------------------------------------------------
+■非表示
+・会社名、FAX、職業
+    <tr style="display:none;">
+        <th>会社名</th>
+        <td>
+            <!--{assign var=key1 value="`$prefix`company_name"}-->
+            <!--{if $arrErr[$key1]}-->
+                <div class="attention"><!--{$arrErr[$key1]}--></div>
+            <!--{/if}-->
+            <div class="form-group">
+              <div class="col-sm-12">
+                <input type="text" name="<!--{$key1}-->" value="<!--{$arrForm[$key1].value|h}-->" maxlength="<!--{$arrForm[$key1].length}-->" style="<!--{$arrErr[$key1]|sfGetErrorColor}-->; ime-mode: active;" class="box300 form-control" />
+              </div>
+            </div>
+        </td>
+    </tr>
+
+    <tr style="display:none;">
+        <th>FAX</th>
+        <td>
+            <!--{assign var=key1 value="`$prefix`fax01"}-->
+            <!--{assign var=key2 value="`$prefix`fax02"}-->
+            <!--{assign var=key3 value="`$prefix`fax03"}-->
+            <!--{if $arrErr[$key1] || $arrErr[$key2] || $arrErr[$key3]}-->
+                <div class="attention"><!--{$arrErr[$key1]}--><!--{$arrErr[$key2]}--><!--{$arrErr[$key3]}--></div>
+            <!--{/if}-->
+            <div class="form-group">
+                <div class="col-sm-12">
+                  <input type="text" name="<!--{$key1}-->" value="<!--{$arrForm[$key1].value|h}-->" maxlength="<!--{$arrForm[$key1].length}-->" style="<!--{$arrErr[$key1]|sfGetErrorColor}-->; ime-mode: disabled;" class="box60 form-control min" />&nbsp;-&nbsp;
+                  <input type="text" name="<!--{$key2}-->" value="<!--{$arrForm[$key2].value|h}-->" maxlength="<!--{$arrForm[$key2].length}-->" style="<!--{$arrErr[$key2]|sfGetErrorColor}-->; ime-mode: disabled;" class="box60 form-control min" />&nbsp;-&nbsp;
+                  <input type="text" name="<!--{$key3}-->" value="<!--{$arrForm[$key3].value|h}-->" maxlength="<!--{$arrForm[$key3].length}-->" style="<!--{$arrErr[$key3]|sfGetErrorColor}-->; ime-mode: disabled;" class="box60 form-control min" />
+                </div>
+            </div>
+        </td>
+    </tr>
+
+        <tr style="display:none;">
+            <th>職業</th>
+            <td>
+                <!--{assign var=key1 value="`$prefix`job"}-->
+                <!--{if $arrErr[$key1]}-->
+                    <div class="attention"><!--{$arrErr[$key1]}--></div>
+                <!--{/if}-->
+                <select name="<!--{$key1}-->">
+                    <option value="" selected="selected">選択してください</option>
+                    <!--{html_options options=$arrJob selected=$arrForm[$key1].value}-->
+                </select>
+            </td>
+        </tr>
+
+・値にダミー仕込んで表示削除▶︎メールマガジン送付について、パスワード忘れた時のヒント
+
+			<tr style="display:none;">
+				<th>パスワードを忘れた時のヒント<span class="attention">※</span></th>
+				<td>
+					<!--{assign var=key1 value="`$prefix`reminder"}-->
+					<!--{assign var=key2 value="`$prefix`reminder_answer"}-->
+					<!--{if $arrErr[$key1] || $arrErr[$key2]}-->
+						<div class="attention"><!--{$arrErr[$key1]}--><!--{$arrErr[$key2]}--></div>
+					<!--{/if}-->
+					<div class="form-group">
+					  <label class="col-sm-3 control-label">質問</label>
+					  <div class="col-sm-9">
+						<select class="form-control" name="<!--{$key1}-->" style="<!--{$arrErr[$key1]|sfGetErrorColor}-->">
+							<option value="" selected="selected">選択してください</option>
+<!--{if false}-->
+							<!--{html_options options=$arrReminder selected=$arrForm[$key1].value}-->
+<!--{/if}-->
+							<!--{html_options options=$arrReminder selected=1}-->
+						</select>
+					  </div>
+					</div>
+					<div class="clearfix"></div>
+					<div class="form-group">
+					  <label class="col-sm-3 control-label">答え</label>
+					  <div class="col-sm-9">
+<!--{if false}-->
+						<input type="text" name="<!--{$key2}-->" value="<!--{$arrForm[$key2].value|h}-->" style="<!--{$arrErr[$key2]|sfGetErrorColor}-->; ime-mode: active;" class="box260 form-control" />
+<!--{/if}-->
+						<input type="text" name="<!--{$key2}-->" value="dummy" style="<!--{$arrErr[$key2]|sfGetErrorColor}-->; ime-mode: active;" class="box260 form-control" />
+					  </div>
+					</div>
+				</td>
+			</tr>
+			<tr style="display:none;">
+				<th>メールマガジン送付について<span class="attention">※</span></th>
+				<td>
+					<!--{assign var=key1 value="`$prefix`mailmaga_flg"}-->
+					<!--{if $arrErr[$key1]}-->
+						<div class="attention"><!--{$arrErr[$key1]}--></div>
+					<!--{/if}-->
+					<span style="<!--{$arrErr[$key1]|sfGetErrorColor}-->">
+<!--{if false}-->
+						<!--{html_radios name=$key1 options=$arrMAILMAGATYPE selected=$arrForm[$key1].value separator='<br />'}-->
+<!--{/if}-->
+						<!--{html_radios name=$key1 options=$arrMAILMAGATYPE selected=1 separator='<br />'}-->
+					</span>
+				</td>
+			</tr>
 ```
 *  vim /var/www/data/class/helper/SC_Helper_Customer.php L612
 ```
