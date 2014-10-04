@@ -142,6 +142,7 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
 ```
 * vim /var/www/data/Smarty/templates/bootcube/frontparts/form_personal_confirm.tpl
 ```
+■登録コード追加
     <tr>
         <th>登録コード</th>
         <td>
@@ -149,6 +150,66 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
             <!--{$arrForm[$key1].value|h}-->
         </td>
     </tr>
+-----------------------------------------------------------------
+■非表示
+・会社名、FAX、職業
+・メールマガジン送付について、パスワード忘れた時のヒント
+    <tr style="display:none;">
+        <th>会社名</th>
+        <td>
+            <!--{assign var=key1 value="`$prefix`company_name"}-->
+            <!--{$arrForm[$key1].value|h}-->
+        </td>
+    </tr>
+
+    <tr style="display:none;">
+        <th>FAX</th>
+        <td>
+            <!--{assign var=key1 value="`$prefix`fax01"}-->
+            <!--{assign var=key2 value="`$prefix`fax02"}-->
+            <!--{assign var=key3 value="`$prefix`fax03"}-->
+            <!--{if strlen($arrForm[$key1].value) > 0 && strlen($arrForm[$key2].value) > 0 && strlen($arrForm[$key3].value) > 0}-->
+                <!--{$arrForm[$key1].value|h}--> - <!--{$arrForm[$key2].value|h}--> - <!--{$arrForm[$key3].value|h}-->
+            <!--{else}-->
+                未登録
+            <!--{/if}-->
+        </td>
+    </tr>
+
+        <tr style="display:none;">
+            <th>職業</th>
+            <td>
+                <!--{assign var=key1 value="`$prefix`job"}-->
+                <!--{assign var="job_id" value=$arrForm[$key1].value}-->
+                <!--{$arrJob[$job_id]|default:"未登録"|h}-->
+            </td>
+        </tr>
+
+        <!--{if $flgFields > 2}-->
+           <tr>            
+                <th>希望するパスワード</th>
+                <td><!--{$passlen}--></td>
+            </tr>
+            <tr style="display:none;">
+                <th>パスワードを忘れた時のヒント</th>
+                <td>
+                    <!--{assign var=key1 value="`$prefix`reminder"}-->
+                    <!--{assign var=key2 value="`$prefix`reminder_answer"}-->
+                    <!--{assign var="reminder_id" value=$arrForm[$key1].value}-->
+                    質問：<!--{$arrReminder[$reminder_id]|h}--><br />
+                    答え：<!--{$arrForm[$key2].value|h}-->
+                </td>
+            </tr>
+            <tr style="display:none;">
+                <th>メールマガジン送付について</th>
+                <td>
+                    <!--{assign var=key1 value="`$prefix`mailmaga_flg"}-->
+                    <!--{assign var="mailmaga_flg_id" value=$arrForm[$key1].value}-->
+                    <!--{$arrMAILMAGATYPE[$mailmaga_flg_id]|h}-->
+                </td>
+            </tr>
+        <!--{/if}-->
+
 ```
 * vim /var/www/data/Smarty/templates/admin/customer/edit.tpl
 ```
