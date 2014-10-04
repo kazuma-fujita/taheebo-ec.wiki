@@ -75,12 +75,35 @@ vim /var/www/data/class/pages/admin/system/LC_Page_Admin_System.php
 ```
 $this->arrAgencyCategory = $masterData->getMasterData('mtb_agency_product_category');
 ```
+vim /var/www/data/Smarty/templates/admin/system/input.tpl
+```
+■名前(ダミー値入れた)、所属項目非表示
+        <tr style="display:none;">
+            <th>名前</th>
+            <td>
+                <!--{if $arrErr.name}--><span class="attention"><!--{$arrErr.name}--></span><!--{/if}-->
+<!--{if false}-->
+                <input type="text" name="name" size="30" class="box30" value="<!--{$arrForm.name|h}-->" maxlength="<!--{$smarty.const.STEXT_LEN}-->" style="<!--{$arrErr.name|sfGetErrorColor}-->" />
+<!--{/if}-->
+                <input type="text" name="name" size="30" class="box30" value="dummy" maxlength="<!--{$smarty.const.STEXT_LEN}-->" style="<!--{$arrErr.name|sfGetErrorColor}-->" />
+                <span class="attention">※必須入力</span>
+            </td>
+        </tr>
+        <tr style="display:none;">
+            <th>所属</th>
+            <td>
+                <!--{if $arrErr.department}--><span class="attention"><!--{$arrErr.department}--></span><!--{/if}-->
+                <input type="text" name="department" size="30" class="box30" value="<!--{$arrForm.department|h}-->" maxlength="<!--{$smarty.const.STEXT_LEN}-->" style="<!--{$arrErr.department|sfGetErrorColor}-->" />
+            </td>
+        </tr>
+
+```
 vim /var/www/data/Smarty/templates/admin/system/index.tpl
 ```
             <tr>
                 <th>権限</th>
-                <th>名前</th>
-                <th>所属</th>
+                <!--th>名前</th-->
+                <!--th>所属</th-->
                 <th>稼働</th>
                 <th>代理店名</th>
                 <th>代理店コード</th>
@@ -92,8 +115,10 @@ vim /var/www/data/Smarty/templates/admin/system/index.tpl
             <!--{section name=data loop=$list_data}--><!--▼メンバー<!--{$smarty.section.data.iteration}-->-->
             <tr>
                 <!--{assign var="auth" value=$list_data[data].authority}--><td><!--{$arrAUTHORITY[$auth]|h}--></td>
+<!--{if false}-->
                 <td><!--{$list_data[data].name|h}--></td>
                 <td><!--{$list_data[data].department|h}--></td>
+<!--{/if}-->
                 <!--{assign var="work" value=$list_data[data].work}--><td><!--{$arrWORK[$work]|h}--></td>
                 <td><!--{$list_data[data].agency_name|h}--></td>
                 <td><!--{$list_data[data].agency_code|h}--></td>
