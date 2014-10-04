@@ -220,12 +220,86 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
                     <input type="text" name="agency_code" value="<!--{$arrForm.agency_code|h}-->" size="30" class="box30" <!--{if $arrErr.agency_code != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> />
                 </td>
             </tr>
+-----------------------------------------
+■非表示
+・会社名
+            <tr style="display:none;">
+                <th>会社名</th>
+                <td>
+                    <span class="attention"><!--{$arrErr.company_name}--></span>
+                    <input type="text" name="company_name" value="<!--{$arrForm.company_name|h}-->" maxlength="<!--{$smarty.const.STEXT_LEN}-->" size="30" class="box30" <!--{if $arrErr.company_name != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> />
+                </td>
+            </tr>
+・FAX
+            <tr style="display:none;">
+                <th>FAX</th>
+                <td>
+                    <span class="attention"><!--{$arrErr.fax01}--><!--{$arrErr.fax02}--><!--{$arrErr.fax03}--></span>
+                    <input type="text" name="fax01" value="<!--{$arrForm.fax01|h}-->" maxlength="<!--{$smarty.const.TEL_ITEM_LEN}-->" size="6" class="box6" <!--{if $arrErr.fax01 != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> /> - <input type="text" name="fax02" value="<!--{$arrForm.fax02|h}-->" maxlength="<!--{$smarty.const.TEL_ITEM_LEN}-->" size="6" class="box6" <!--{if $arrErr.fax01 != "" || $arrErr.fax02 != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> /> - <input type="text" name="fax03" value="<!--{$arrForm.fax03|h}-->" maxlength="<!--{$smarty.const.TEL_ITEM_LEN}-->" size="6" class="box6" <!--{if $arrErr.fax01 != "" || $arrErr.fax03 != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> />
+                </td>
+            </tr>
+・職業
+            <tr style="display:none;">
+                <th>ご職業</th>
+                <td>
+                    <span class="attention"><!--{$arrErr.job}--></span>
+                    <select name="job" <!--{if $arrErr.job != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> >
+                    <option value="" selected="selected">選択してください</option>
+                    <!--{html_options options=$arrJob selected=$arrForm.job}-->
+                    </select>
+                </td>
+            </tr>
+・ パスワードを忘れたときのヒントに値入れて非表示
+            <tr style="display:none;">
+                <th>パスワードを忘れたときのヒント<span class="attention"> *</span></th>
+                <td>
+                    <span class="attention"><!--{$arrErr.reminder}--><!--{$arrErr.reminder_answer}--></span>
+                    質問：
+                    <select class="top" name="reminder" <!--{if $arrErr.reminder != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> >
+                        <option value="" selected="selected">選択してください</option>
+<!--{if false}-->
+                        <!--{html_options options=$arrReminder selected=$arrForm.reminder}-->
+<!--{/if}-->
+                        <!--{html_options options=$arrReminder selected=1}-->
+                    </select><br />
+                    答え：
+<!--{if false}-->
+                    <input type="text" name="reminder_answer" value="<!--{$arrForm.reminder_answer|h}-->" size="30" class="box30" <!--{if $arrErr.reminder_answer != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> />
+<!--{/if}-->
+                    <input type="text" name="reminder_answer" value="dummy" size="30" class="box30" <!--{if $arrErr.reminder_answer != ""}--><!--{sfSetErrorStyle}--><!--{/if}--> />
+                </td>
+            </tr>
 ```
 * vim /var/www/data/Smarty/templates/admin/customer/edit_confirm.tpl
 ```
             <tr>
                 <th>代理店コード</th>
                 <td><!--{$arrForm.agency_code|h}--></td>
+            </tr>
+-----------------------------------------
+■非表示
+・会社名
+         <tr style="display:none;">
+                <th>会社名</th>
+                <td><!--{$arrForm.company_name|h}--></td>
+            </tr>
+・FAX
+            <tr style="display:none;">
+                <th>FAX</th>
+                <td><!--{if strlen($arrForm.fax01) > 0}--><!--{$arrForm.fax01|h}--> - <!--{$arrForm.fax02|h}--> - <!--{$arrForm.fax03|h}--><!--{else}-->未登録<!--{/if}--></td>
+            </tr>
+・ご職業
+            <tr style="display:none;">
+                <th>ご職業</th>
+                <td><!--{$arrJob[$arrForm.job]|default:"未登録"|h}--></td>
+            </tr>
+・パスワードを忘れたときのヒント
+            <tr style="display:none;">
+                <th>パスワードを忘れたときのヒント</th>
+                <td>
+                    質問： <!--{$arrReminder[$arrForm.reminder]|h}--><br />
+                    答え： <!--{$smarty.const.DEFAULT_PASSWORD}-->
+                </td>
             </tr>
 ```
 * vim /var/www/data/Smarty/templates/bootcube/shopping/confirm.tpl
@@ -239,7 +313,7 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
 ```
 　登録コード：<!--{$arrOrder.agency_code}-->
 ```
-* /var/www/data/Smarty/templates/admin/adminparts/form_customer_search.tpl
+* vim /var/www/data/Smarty/templates/admin/adminparts/form_customer_search.tpl
 ```
 <tr>
     <th>代理店コード</th>
@@ -249,6 +323,15 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
     <input type="text" name="<!--{$key}-->" maxlength="<!--{$arrForm[$key].length}-->" value="<!--{$arrForm[$key].value|h}-->" size="60" class="box60" <!--{if $arrErr[$key]}--><!--{sfSetErrorStyle}--><!--{/if}-->/>
     </td>
 </tr>
+------------------------------------------------------------
+■職業非表示
+<tr style="display:none;">
+    <th>職業</th>
+    <td colspan="3">
+        <!--{assign var=key value="search_job"}-->
+        <!--{html_checkboxes name=$key options=$arrJob separator="&nbsp;" selected=$arrForm[$key].value}--></td>
+</tr>
+
 ```
 * vim /var/www/data/class/SC_CustomerList.php
 ```
