@@ -17,15 +17,15 @@
 ID 0 :システム管理者
 ID 1 :代理店
 ```
-* オーナーズストア＞プラグイン管理
- - 管理画面表示制御プラグイン 2.13版 > プラグイン設定
- - 代理店 > 編集 > 全て非表示に設定すること
 
 * /var/www/data/./Smarty/templates/admin/home.tpl
 ```
 $smarty.session.authority == 0(管理者)画面出し分け
+仕様変更▶︎▶︎▶︎
+システム情報非表示
 ------------------------------------------
             <!--{* システム情報ここから *}-->
+<!--{if false}-->
             <!--{if $smarty.session.authority == 0}-->
             <h2>システム情報</h2>
             <table summary="システム情報" class="shop-info">
@@ -43,18 +43,33 @@ $smarty.session.authority == 0(管理者)画面出し分け
                 </tr>
                 <tr>
                     <th>詳細</th>
-                    <td><a href="<!--{$smarty.const.ROOT_URLPATH}--><!--{$smarty.const.ADMIN_DIR}-->system/system.php">システム設定＞システム情報</a></td>
+                    <td><a href="<!--{$smarty.const.ROOT_URLPATH}--><!--{$smarty.const.ADMIN_DIR}-->system/system.php">>システム設定＞システム情報</a></td>
                 </tr>
             </table>
             <!--{/if}-->
+<!--{/if}-->
             <!--{* システム情報ここまで *}-->
+-------------------------------------------------------
+■広告非表示
+    <!--{* お知らせここから *}-->
+<!--{if false}-->
+    <div id="home-info">
+    <!--{if $smarty.session.authority == 0}-->
+
+        <!--{foreach item=info from=$arrInfo}-->
+            <dl class="home-info-item">
+                <dt class="date"><!--{$info.disp_date|sfDispDBDate:false|h}--></dt>
+                <dt class="title"><!--{$info.title}--></dt>
+                <dd class="body"><!--{$info.body}--></dd>
+            </dl>
+        <!--{/foreach}-->
+
+    <!--{/if}-->
+    </div>
+<!--{/if}-->
+    <!--{* お知らせここまで *}-->
 ------------------------------------------
-■使用pt追加
-------------------------------------------
-    public function lfGetNewOrder()
-                      :
-                      :
-            dtb_order.use_point,
+■新規受付一覧 使用Pt、代理店項目追加
 ------------------------------------------
             <!--{* 新規受付一覧ここから *}-->
             <h2>新規受付一覧</h2>
@@ -62,6 +77,7 @@ $smarty.session.authority == 0(管理者)画面出し分け
                 <tr>
                     <th class="center">受注日</th>
                     <th class="center">お名前</th>
+                    <th class="center">代理店名</th>
                     <th class="center">購入商品</th>
                     <th class="center">支払方法</th>
                     <th class="center">購入金額(円)</th>
@@ -71,6 +87,7 @@ $smarty.session.authority == 0(管理者)画面出し分け
                 <tr>
                     <td><!--{$arrNewOrder[i].create_date}--></td>
                     <td><!--{$arrNewOrder[i].name01|h}--> <!--{$arrNewOrder[i].name02|h}--></td>
+                    <td><!--{$arrNewOrder[i].agency_name|h}--></td>
                     <td><!--{$arrNewOrder[i].product_name|h}--></td>
                     <td><!--{$arrNewOrder[i].payment_method|h}--></td>
                     <td class="right"><!--{$arrNewOrder[i].total|number_format}-->円</td>
@@ -99,6 +116,28 @@ $smarty.session.authority == 0(管理者)画面出し分け
         }
         return $sql;
     }
+```
+vim  /var/www/data/class/pages/admin/LC_Page_Admin_Home.php
+```
+■新規受付一覧へ使用pt追加
+------------------------------------------
+    public function lfGetNewOrder()
+                      :
+                      :
+            dtb_order.use_point,
+            dtb_order.agency_code,
+------------------------------------------
+■新規受付一覧へ代理店名追加 L390付近
+------------------------------------------
+        $objQuery2 =& SC_Query_Ex::getSingletonInstance();
+        $cols2 = 'agency_name';
+        $table2 = 'dtb_member';
+        $where2 = 'agency_code = ?';
+        foreach ($arrNewOrder as $key => $val) {
+            $arrNewOrder[$key]['create_date'] = str_replace('-', '/', substr($val['create_date'], 0,19));
+            $obj = $objQuery2->select($cols2, $table2, $where2, array($arrNewOrder[$key]['agency_code']));
+            $arrNewOrder[$key]['agency_name'] = $obj[0]['agency_name'];
+        }
 ------------------------------------------
     /**
      * 現在の会員数の取得
