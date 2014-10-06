@@ -295,6 +295,10 @@ $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', arra
             </tr>
 ・パスワードを忘れたときのヒント
             <tr style="display:none;">
+                <th>パスワード</th>
+                <td><!--{$smarty.const.DEFAULT_PASSWORD}--></td>
+            </tr>
+            <tr style="display:none;">
                 <th>パスワードを忘れたときのヒント</th>
                 <td>
                     質問： <!--{$arrReminder[$arrForm.reminder]|h}--><br />
