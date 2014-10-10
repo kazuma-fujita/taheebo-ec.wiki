@@ -40,6 +40,10 @@ ALTER TABLE dtb_member ADD tel03 text;
 ALTER TABLE dtb_member ADD agency_product_category_id smallint(6);
 ALTER TABLE dtb_member ADD agency_code text;
 ```
+* 注文テーブルに伝票番号カラム追加
+```
+ALTER TABLE dtb_order ADD COLUMN deliv_number text;
+```
 
 ```
 alter table テーブル名 modify カラム名　データ型;
