@@ -43,3 +43,15 @@ Receiving objects: 100% (3151/3151), 15.88 MiB | 340.00 KiB/s, done.
 Resolving deltas: 100% (1447/1447), done.
 Checking connectivity... done.
 ```
+
+* taheeboサーバ(remote)で再clone.
+```
+[root]# cd /var/www/                                                                               [/var/www]
+[root]# git clone https://kazuma-fujita@github.com/kazuma-fujita/taheebo-ec.git eccube             [/var/www]
+Initialized empty Git repository in /var/www/eccube/.git/
+Password:
+remote: Counting objects: 5317, done.
+remote: Total 5317 (delta 0), reused 0 (delta 0)
+Receiving objects: 100% (5317/5317), 21.13 MiB | 4.49 MiB/s, done.
+Resolving deltas: 100% (3013/3013), done.
+```
