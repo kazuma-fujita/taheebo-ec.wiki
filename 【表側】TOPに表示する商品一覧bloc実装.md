@@ -1,3 +1,6 @@
+* 以下参考にするといいかも
+ - http://ec-cube.nakweb.com/blog/844.html
+
 * ビジネスロジック実装部分
  - cp /var/www/data/class/pages/frontparts/bloc/LC_Page_FrontParts_Bloc_BcRanking.php /var/www/data/class/pages/frontparts/bloc/LC_Page_FrontParts_Bloc_BcList.php
 ```
