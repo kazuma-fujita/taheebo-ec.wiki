@@ -6,6 +6,10 @@
   - chmod -R 777 /var/log/eccube
   - chmod -R 777 /var/cache/eccube
   - chown -R apache:apache /var/cache/eccube
+ - ディレクトリ削除
+  - rm -R /var/www/eccube/data/Smarty/templates_c/*
+  - rm /var/www/eccube/data/cache/*
+  - rm -R /var/www/eccube/data/logs/*
 * template_cディレクトリ移動
  - 管理画面のマスター全て変更
   - COMPILE_ADMIN_REALDIR
