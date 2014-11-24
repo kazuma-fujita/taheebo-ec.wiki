@@ -1,8 +1,11 @@
-* template_cディレクトリ移動
+* 各種ディレクトリ作成
  - tempalte_c用ディレクトリ作成
   - mkdir -p /var/cache/eccube/templates_c
   - mkdir -p /var/cache/eccube/cache
+　- mkdir -p /var/log/eccube
+  - chmod -R 777 /var/log/eccube
   - chmod -R 777 /var/cache/eccube
+* template_cディレクトリ移動
  - 管理画面のマスター全て変更
   - COMPILE_ADMIN_REALDIR
 ```
@@ -25,6 +28,33 @@ DATA_REALDIR . "Smarty/templates_c/" . TEMPLATE_NAME . "/" ➡ "/var/cache/eccub
 ```
 DATA_REALDIR . "cache/" ➡ "/var/cache/eccube/cache"
 ```
-
-
- 
+* log移動
+ - パラメータ変更
+ - LOG_REALFILE 
+```
+DATA_REALDIR . "logs/site.log" ➡ "/var/log/eccube/site.log"
+```
+ -  CUSTOMER_LOG_REALFILE 
+```
+DATA_REALDIR . "logs/customer.log" ➡ "/var/log/eccube/customer.log"
+```
+ - ADMIN_LOG_REALFILE 
+```
+ DATA_REALDIR . "logs/admin.log" ➡ "/var/log/eccube/admin.log"
+```
+ - ERROR_LOG_REALFILE 
+```
+ DATA_REALDIR . "logs/error.log" ➡ "/var/log/eccube/error.log"
+```
+ - DB_LOG_REALFILE 
+```
+ DATA_REALDIR . "logs/db.log" ➡ "/var/log/eccube/db.log"
+```
+ - PLUGIN_LOG_REALFILE 
+```
+ DATA_REALDIR . "logs/plugin.log" ➡ "/var/log/eccube/plugin.log"
+```
+ - OSTORE_LOG_REALFILE 
+```
+ DATA_REALDIR . "logs/ownersstore.log" ➡ "/var/log/eccube/ownersstore.log"
+```
