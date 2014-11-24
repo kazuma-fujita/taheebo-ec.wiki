@@ -5,6 +5,7 @@
 　- mkdir -p /var/log/eccube
   - chmod -R 777 /var/log/eccube
   - chmod -R 777 /var/cache/eccube
+  - chown -R apache:apache /var/cache/eccube
 * template_cディレクトリ移動
  - 管理画面のマスター全て変更
   - COMPILE_ADMIN_REALDIR
