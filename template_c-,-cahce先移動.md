@@ -1,7 +1,7 @@
 * template_cディレクトリ移動
  - tempalte_c用ディレクトリ作成
-  - mkdir /var/www/tempalte_c/
-  - chmod 777 /var/www/tempalte_c/
+  - mkdir /var/www/tempaltes_c/
+  - chmod 777 /var/www/tempaltes_c/
  - 管理画面のマスター全て変更
   - COMPILE_ADMIN_REALDIR
 ```
