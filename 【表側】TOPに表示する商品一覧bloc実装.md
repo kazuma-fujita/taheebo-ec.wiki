@@ -1,5 +1,9 @@
 * 以下参考にするといいかも
  - http://ec-cube.nakweb.com/blog/844.html
+ - 以下queryを流す 
+```
+mysql> insert into dtb_bloc values(10,33,'product_list','product_list.tpl','product_list',now(),now(),'frontparts/bloc/product_list.php',0,null);
+```
 
 * ビジネスロジック実装部分
  - cp /var/www/data/class/pages/frontparts/bloc/LC_Page_FrontParts_Bloc_BcRanking.php /var/www/data/class/pages/frontparts/bloc/LC_Page_FrontParts_Bloc_BcList.php
