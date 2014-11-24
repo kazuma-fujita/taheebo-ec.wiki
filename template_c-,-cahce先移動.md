@@ -19,4 +19,12 @@ DATA_REALDIR . "Smarty/templates_c/" . MOBILE_TEMPLATE_NAME . "/" ➡ "/var/www/
 ```
 DATA_REALDIR . "Smarty/templates_c/" . TEMPLATE_NAME . "/" ➡ "/var/www/templates_c/" . TEMPLATE_NAME . "/" 
 ```
+* cache移動
+ - mkdir /var/www/cache/
+ - chmod 777 /var/www/cache/
+ - MASTER_DATA_REALDIR パラメータ変更
+```
+DATA_REALDIR . "cache/" ➡ "/var/www/cache/"
+```
+
  
