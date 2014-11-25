@@ -4,6 +4,8 @@
 ```
 mysql> insert into dtb_bloc values(10,33,'product_list','product_list.tpl','product_list',now(),now(),'frontparts/bloc/product_list.php',0,null);
 ```
+
+* 以下は失敗
  - 商品一覧取得部分を改変
  - vim /var/www/data/class/pages/frontparts/bloc/LC_Page_FrontParts_Bloc_Product_List.php
 ```
