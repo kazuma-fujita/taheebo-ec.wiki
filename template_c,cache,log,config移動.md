@@ -2,7 +2,7 @@
  - tempalte_c用ディレクトリ作成
   - mkdir -p /var/cache/eccube/templates_c
   - mkdir -p /var/cache/eccube/cache
-　- mkdir -p /var/log/eccube
+  - mkdir -p /var/log/eccube
   - chmod -R 777 /var/log/eccube
   - chmod -R 777 /var/cache/eccube
   - chown -R apache:apache /var/cache/eccube
