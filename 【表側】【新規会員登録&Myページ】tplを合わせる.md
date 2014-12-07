@@ -28,4 +28,34 @@
             <!--{include file="`$smarty.const.TEMPLATE_REALDIR`frontparts/form_personal_input.tpl" flgFields=0 emailMobile=false prefix=""}-->
 
 ```
+* 発送先登録も合わせる 
+ /var/www/data/Smarty/templates/bootcube/mypage/delivery_addr.tpl
+```
+<div id="window_area" class="container">
 
+  <div id="undercolumn_entry">
+
+    <h2 class="cat_title"><!--{$tpl_title|h}--></h2>
+    <p>下記項目にご入力ください。「<span class="attention">※</span>」印は入力必須項目です。<br />
+        入力後、一番下の「登録する」ボタンをクリックしてください。</p>
+
+    <form class="form-inline" name="form1" id="form1" method="post" action="?" onsubmit="return false;">
+        <input type="hidden" name="<!--{$smarty.const.TRANSACTION_ID_NAME}-->" value="<!--{$transactionid}-->" />
+        <input type="hidden" name="mode" value="edit" />
+        <input type="hidden" name="other_deliv_id" value="<!--{$smarty.session.other_deliv_id|h}-->" />
+        <input type="hidden" name="ParentPage" value="<!--{$ParentPage}-->" />
+
+        <table class="table table-bordered" summary="お届け先登録">
+            <!--{include file="`$smarty.const.TEMPLATE_REALDIR`frontparts/form_personal_input.tpl" flgFields=1 emailMobile=false prefix=""}-->
+```
+* /var/www/data/Smarty/templates/bootcube/mypage/delivery.tpl
+```
+            <!--{if $tpl_login}-->
+                <p class="add_address">
+<!--{if false}-->
+                    <a href="<!--{$smarty.const.ROOT_URLPATH}-->mypage/delivery_addr.php" onclick="eccube.openWindow('./delivery_addr.php','delivadd','600','640',{menubar:'no'}); return false;" target="_blank" class="btn btn-default btn-sm">新しいお届け先を追加</a>
+<!--{/if}-->
+                    <a href="<!--{$smarty.const.ROOT_URLPATH}-->mypage/delivery_addr.php" onclick="eccube.openWindow('./delivery_addr.php','delivadd','770','640',{menubar:'no'}); return false;" target="_blank" class="btn btn-default btn-sm">新しいお届け先を追加</a>
+                </p>
+            <!--{/if}-->
+```
