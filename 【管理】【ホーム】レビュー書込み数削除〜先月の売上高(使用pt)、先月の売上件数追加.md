@@ -53,7 +53,7 @@
 
         // 今月の使用pt
         //$this->order_month_point = $this->lfGetOrderMonthPoint();
-        $this->order_month_point = $this->lfGetOrderMonthPoint(, $month);
+        $this->order_month_point = $this->lfGetOrderMonthPoint($month);
 
         $month = date('Y/m', strtotime($begin_month."-1 month"));
 
