@@ -14,6 +14,10 @@ ALTER TABLE dtb_order_temp ADD agency_code text;
 ```
 ALTER TABLE dtb_customer ADD agency_code text;
 ```
+* その他のお届け先(dtb_other_deliv)に代理店コード追加
+```
+ALTER TABLE dtb_other_deliv ADD agency_code text;
+```
 * レビュー情報(dtb_review)に代理店コード追加
 ```
 ALTER TABLE dtb_review ADD agency_code text;
