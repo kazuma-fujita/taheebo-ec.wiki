@@ -28,6 +28,17 @@
             <!--{include file="`$smarty.const.TEMPLATE_REALDIR`frontparts/form_personal_input.tpl" flgFields=0 emailMobile=false prefix=""}-->
 
 ```
+ - vim /var/www/data/Smarty/templates/bootcube/mypage/change.tpl
+```
+            <table class="table table-bordered" summary="">
+                <!--{include file="`$smarty.const.TEMPLATE_REALDIR`frontparts/form_personal_confirm.tpl" flgFields=3 emailMobile=true prefix=""}-->
+
+→
+
+                <!--{include file="`$smarty.const.TEMPLATE_REALDIR`frontparts/form_personal_confirm.tpl" flgFields=2 emailMobile=false prefix=""}-->
+```
+
+
 * 発送先登録も合わせる 
  /var/www/data/Smarty/templates/bootcube/mypage/delivery_addr.tpl
 ```
@@ -58,4 +69,39 @@
                     <a href="<!--{$smarty.const.ROOT_URLPATH}-->mypage/delivery_addr.php" onclick="eccube.openWindow('./delivery_addr.php','delivadd','770','640',{menubar:'no'}); return false;" target="_blank" class="btn btn-default btn-sm">新しいお届け先を追加</a>
                 </p>
             <!--{/if}-->
+```
+* 必須チェックでひっかかるのでflgFieldsが３以下はdisplay:none
+ - /var/www/data/Smarty/templates/bootcube/frontparts/form_personal_input.tpl
+```
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>メールアドレス<span class="attention">※</span></th>
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>性別<span class="attention">※</span></th>
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>生年月日<span class="attention">※</span></th>
+
+            <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+                <th>希望するパスワード<span class="attention">※</span><br />
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+          <th>登録コード<span class="attention">※</span></th>
+```
+ - /var/www/data/Smarty/templates/bootcube/frontparts/form_personal_confirm.tpl
+```
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>メールアドレス</th>
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>性別</th>
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>生年月日</th>
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>希望するパスワード</th>
+
+        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <th>登録コード</th>
 ```
