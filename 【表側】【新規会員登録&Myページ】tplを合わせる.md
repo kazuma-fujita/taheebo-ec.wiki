@@ -69,6 +69,12 @@
                     <a href="<!--{$smarty.const.ROOT_URLPATH}-->mypage/delivery_addr.php" onclick="eccube.openWindow('./delivery_addr.php','delivadd','770','640',{menubar:'no'}); return false;" target="_blank" class="btn btn-default btn-sm">新しいお届け先を追加</a>
                 </p>
             <!--{/if}-->
+
+
+
+----------------------------------------------------
+                                <a href="./delivery_addr.php" onclick="eccube.openWindow('./delivery_addr.php?other_deliv_id=<!--{$arrOtherDeliv[cnt].other_deliv_id}-->','deliv_disp','770','640'); return false;">変更</a>
+
 ```
 * 必須チェックでひっかかるのでflgFieldsが３以下はdisplay:none
  - /var/www/data/Smarty/templates/bootcube/frontparts/form_personal_input.tpl
@@ -104,4 +110,14 @@
 
         <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
             <th>登録コード</th>
+```
+* その他のお届け先(dtb_other_deliv)に代理店コード追加
+```
+ALTER TABLE dtb_other_deliv ADD agency_code text;
+```
+* 登録コードの必須チェックでひっかかるので外す
+ - /var/www/data/class/helper/SC_Helper_Customer.php
+```
+        //$objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', array('EXIST_CHECK', 'SPTAB_CHECK' ,'NUM_CHECK', 'NUM_COUNT_CHECK'));
+        $objFormParam->addParam('登録コード', $prefix . 'agency_code', 5, 'n', array('SPTAB_CHECK' ,'NUM_CHECK', 'NUM_COUNT_CHECK'));
 ```
