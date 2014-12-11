@@ -88,7 +88,7 @@
         <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
             <th>生年月日<span class="attention">※</span></th>
 
-            <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+            <tr <!--{if $flgFields < 2}-->style="display:none;"<!--{/if}-->>
                 <th>希望するパスワード<span class="attention">※</span><br />
 
         <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
@@ -105,7 +105,7 @@
         <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
             <th>生年月日</th>
 
-        <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
+        <tr <!--{if $flgFields < 2}-->style="display:none;"<!--{/if}-->>
             <th>希望するパスワード</th>
 
         <tr <!--{if $flgFields < 3}-->style="display:none;"<!--{/if}-->>
